@@ -5,12 +5,14 @@ import { useSiteSettings } from '../../../hooks/useSiteSettings';
 const BRAND = "Barry O's Old Market Tavern";
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
-  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
-  if (!(el instanceof HTMLMetaElement)) {
-    el = document.createElement('meta');
+  const existing = document.head.querySelector(`meta[${attr}="${key}"]`);
+  const el = existing instanceof HTMLMetaElement ? existing : document.createElement('meta');
+
+  if (!(existing instanceof HTMLMetaElement)) {
     el.setAttribute(attr, key);
     document.head.appendChild(el);
   }
+
   el.content = content;
 }
 

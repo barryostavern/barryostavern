@@ -103,7 +103,8 @@ function buildGoogleCalendarUrl(
   title: string,
   dateStr: string | undefined,
   startTime: string,
-  endTime: string
+  endTime: string,
+  address: string
 ): string | null {
   if (!dateStr) return null;
 
@@ -127,7 +128,9 @@ function buildGoogleCalendarUrl(
     text: title,
     dates: `${format(start)}/${format(end)}`,
     details: DEFAULT_DESCRIPTION,
-    location: "Barry O's Old Market Tavern, 324 S. Main St., Royal Oak, MI 48067",
+    location: address
+      ? `Barry O's Old Market Tavern, ${address}`
+      : "Barry O's Old Market Tavern",
   });
 
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -224,7 +227,8 @@ function ChristmasTicketsPage() {
     christmasParty.title,
     christmasParty.date,
     christmasParty.startTime || '19:00',
-    christmasParty.endTime || '23:30'
+    christmasParty.endTime || '23:30',
+    contact.address.trim()
   );
   const description = richNoteHasText(christmasParty.note)
     ? christmasParty.note

@@ -21,6 +21,7 @@ import MediaPage from './pages/admin/MediaPage';
 import { ContactModalProvider } from './components/public/ContactModal/ContactModalContext';
 import PublicContactModal from './components/public/PublicContactModal';
 import PublicEasterEgg from './components/public/PublicEasterEgg';
+import SiteDocumentMeta from './components/public/SiteDocumentMeta';
 
 function App() {
   const { isLoading } = useAuth0();
@@ -34,6 +35,7 @@ function App() {
   return (
     <ToastProvider>
       <ContactModalProvider>
+        <SiteDocumentMeta />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/submit" element={<SubmitPage />} />

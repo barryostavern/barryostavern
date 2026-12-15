@@ -53,7 +53,7 @@ function HomePage() {
           </div>
         </main>
         <footer className={styles.minimalFooter}>
-          <p>&copy; {new Date().getFullYear()} Barry O&apos;s Old Market Tavern · Royal Oak, MI</p>
+          <p>&copy; {new Date().getFullYear()} Barry O&apos;s Old Market Tavern</p>
         </footer>
       </>
     );

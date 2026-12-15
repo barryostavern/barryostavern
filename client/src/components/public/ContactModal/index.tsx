@@ -121,7 +121,7 @@ function ContactModal({ isOpen, onClose, contact, hours }: ContactModalProps) {
           <CloseIcon />
         </button>
 
-        <p className={styles.kicker}>Royal Oak, MI</p>
+        {contact.address.trim() ? <p className={styles.kicker}>{contact.address}</p> : null}
         <h2 id={titleId} className={styles.title}>
           {submitted ? 'Message Sent' : 'Find Us'}
         </h2>

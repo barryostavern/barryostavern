@@ -155,6 +155,10 @@
   max-width: 62ch;
 }
 
+.action {
+  margin-top: 0.85rem;
+}
+
 @media (max-width: 640px) {
   .row {
     grid-template-columns: 1fr;

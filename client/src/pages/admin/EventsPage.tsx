@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { useAdminApi } from '../../hooks/useAdminApi';
 import { useToast } from '../../components/admin/shared/Toast';
+import Toggle from '../../components/admin/shared/Toggle';
 import {
   DAY_OF_WEEK_OPTIONS,
   formatDateRange,
@@ -35,6 +36,9 @@ interface EventFormState {
   timeLabel: string;
   title: string;
   description: string;
+  showButton: boolean;
+  linkLabel: string;
+  linkUrl: string;
 }
 
 const EMPTY_FORM: EventFormState = {
@@ -47,6 +51,9 @@ const EMPTY_FORM: EventFormState = {
   timeLabel: '',
   title: '',
   description: '',
+  showButton: false,
+  linkLabel: '',
+  linkUrl: '',
 };
 
 function resolveFormScheduleType(event: Event): EventScheduleType {
@@ -68,6 +75,9 @@ function eventToForm(event: Event): EventFormState {
     timeLabel: event.timeLabel ?? '',
     title: event.title,
     description: event.description ?? '',
+    showButton: Boolean(event.linkLabel?.trim() && event.linkUrl?.trim()),
+    linkLabel: event.linkLabel ?? '',
+    linkUrl: event.linkUrl ?? '',
   };
 }
 
@@ -88,6 +98,8 @@ function buildEventPayload(form: EventFormState) {
     timeLabel: form.timeLabel.trim() || 'TBD',
     title: form.title.trim(),
     description: form.description.trim(),
+    linkLabel: form.showButton ? form.linkLabel.trim() : '',
+    linkUrl: form.showButton ? form.linkUrl.trim() : '',
   };
 }
 
@@ -165,6 +177,11 @@ function EventsPage() {
       form.endDate < form.startDate
     ) {
       toast('End date must be on or after the start date', 'error');
+      return;
+    }
+
+    if (form.showButton && (!form.linkLabel.trim() || !form.linkUrl.trim())) {
+      toast('Add both a button name and a link, or turn the button off', 'error');
       return;
     }
 
@@ -422,6 +439,56 @@ function EventsPage() {
               onChange={(e) => setForm({ ...form, description: e.target.value })}
             />
             <p className={formStyles.charCount}>{form.description.length}/400</p>
+            <p className={styles.fieldHint}>
+              A web address in the description becomes a link on the calendar.
+            </p>
+          </div>
+
+          <div className={styles.fullWidth}>
+            <Toggle
+              checked={form.showButton}
+              label="Button"
+              onLabel="On"
+              offLabel="Off"
+              onChange={(showButton) => setForm({ ...form, showButton })}
+            />
+            {form.showButton ? (
+              <div className={styles.buttonFields}>
+                <div>
+                  <label className={formStyles.fieldLabel} htmlFor="event-link-label">
+                    Button text
+                  </label>
+                  <input
+                    id="event-link-label"
+                    type="text"
+                    className={formStyles.input}
+                    maxLength={40}
+                    placeholder="Get tickets"
+                    value={form.linkLabel}
+                    onChange={(e) => setForm({ ...form, linkLabel: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className={formStyles.fieldLabel} htmlFor="event-link-url">
+                    Button link
+                  </label>
+                  <input
+                    id="event-link-url"
+                    type="text"
+                    className={formStyles.input}
+                    maxLength={300}
+                    placeholder="/christmas-party"
+                    value={form.linkUrl}
+                    onChange={(e) => setForm({ ...form, linkUrl: e.target.value })}
+                  />
+                </div>
+                <p className={styles.fieldHint}>
+                  Use a page on this site, like /christmas-party, or a full web address.
+                </p>
+              </div>
+            ) : (
+              <p className={styles.fieldHint}>Turn this on to add a button under the event.</p>
+            )}
           </div>
 
           <div className={`${styles.fullWidth} ${styles.formActions}`}>
@@ -525,6 +592,9 @@ function EventsPage() {
                     <p className={styles.eventTime}>{item.timeLabel}</p>
                     {scheduleRange ? <p className={styles.eventSchedule}>{scheduleRange}</p> : null}
                     {item.description ? <p className={styles.eventDesc}>{item.description}</p> : null}
+                    {item.linkLabel && item.linkUrl ? (
+                      <p className={styles.eventDesc}>Button: {item.linkLabel}</p>
+                    ) : null}
                   </div>
                   <div className={styles.rowActions}>
                     <button

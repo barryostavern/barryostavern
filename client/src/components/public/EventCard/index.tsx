@@ -5,6 +5,7 @@ import {
   formatWeeklyDayLabel,
 } from '../../../constants/eventSchedule';
 import type { Event } from '../../../types';
+import { EventAction } from '../EventText';
 import styles from './EventCard.module.css';
 
 export interface EventCardProps {
@@ -38,6 +39,7 @@ function EventCard({ event }: EventCardProps) {
 
       <h3 className={styles.title}>{event.title}</h3>
       <p className={styles.time}>{event.timeLabel}</p>
+      <EventAction label={event.linkLabel} url={event.linkUrl} className={styles.action} />
     </article>
   );
 }

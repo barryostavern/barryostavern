@@ -77,6 +77,12 @@
   color: var(--text);
 }
 
+.action {
+  margin-top: 0.25rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.75rem;
+}
+
 @media (max-width: 560px) {
   .card {
     min-height: 13rem;

@@ -14,6 +14,8 @@ export interface Event {
   startDate?: string;
   endDate?: string;
   timeLabel: string;
+  linkLabel?: string;
+  linkUrl?: string;
 }
 
 export interface SiteSettings {

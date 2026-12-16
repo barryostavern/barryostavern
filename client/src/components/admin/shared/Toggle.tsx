@@ -4,10 +4,18 @@ export interface ToggleProps {
   checked: boolean;
   onChange: (value: boolean) => void;
   label: string;
+  onLabel?: string;
+  offLabel?: string;
 }
 
-function Toggle({ checked, onChange, label }: ToggleProps) {
-  const statusLabel = checked ? 'Showing on site' : 'Hidden';
+function Toggle({
+  checked,
+  onChange,
+  label,
+  onLabel = 'Showing on site',
+  offLabel = 'Hidden',
+}: ToggleProps) {
+  const statusLabel = checked ? onLabel : offLabel;
 
   return (
     <div className={styles.wrap}>

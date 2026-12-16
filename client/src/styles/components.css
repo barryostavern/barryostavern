@@ -173,3 +173,10 @@
     background: var(--panel);
   }
 }
+
+.eventTextLink {
+  color: var(--green-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  word-break: break-word;
+}

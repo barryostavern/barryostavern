@@ -22,6 +22,7 @@ import type { ISiteSettings } from '../models/SiteSettings';
 import { uploadHeroVideo } from '../services/storage';
 import { destroyImage, moveToGallery, uploadChristmasPoster } from '../services/imagePipeline';
 import { uploadMiddleware } from '../middleware/upload';
+import { normalizeEventLink } from '../utils/eventLink';
 import { sanitizeNote } from '../utils/sanitizeNote';
 import type { ISubmission } from '../models/Submission';
 
@@ -406,6 +407,14 @@ router.post(
       }
     }
 
+    let link;
+
+    try {
+      link = normalizeEventLink(req.body.linkLabel, req.body.linkUrl);
+    } catch (error) {
+      throw createError(error instanceof Error ? error.message : 'Invalid button link', 400);
+    }
+
     const event = await Event.create({
       type,
       scheduleType: schedule.scheduleType,
@@ -416,6 +425,8 @@ router.post(
       startDate: schedule.startDate,
       endDate: schedule.endDate,
       timeLabel: timeLabel?.trim() ?? 'TBD',
+      linkLabel: link.linkLabel,
+      linkUrl: link.linkUrl,
       createdBy,
     });
 

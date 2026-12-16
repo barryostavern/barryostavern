@@ -56,8 +56,21 @@
 
 .formActions {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem;
+  align-items: center;
+}
+
+.buttonFields {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.fieldHint {
+  margin-top: 0.4rem;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .eventRow {

@@ -77,7 +77,7 @@ router.get(
     const now = new Date();
     const events = await Event.find(getActiveEventsFilter(now))
       .select(
-        'type scheduleType title description date dayOfWeek startDate endDate timeLabel'
+        'type scheduleType title description date dayOfWeek startDate endDate timeLabel linkLabel linkUrl'
       )
       .lean();
 

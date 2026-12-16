@@ -11,6 +11,7 @@ import {
   toCalendarDateString,
 } from '../../../constants/eventSchedule';
 import type { Event } from '../../../types';
+import { EventAction, EventDescription } from '../EventText';
 import styles from './EventCalendarList.module.css';
 
 export interface EventCalendarListProps {
@@ -95,7 +96,8 @@ function DatedEventRow({ event }: { event: Event }) {
 
         <h3 className={styles.title}>{event.title}</h3>
         <p className={styles.time}>{event.timeLabel}</p>
-        {event.description ? <p className={styles.description}>{event.description}</p> : null}
+        <EventDescription value={event.description} className={styles.description} />
+        <EventAction label={event.linkLabel} url={event.linkUrl} className={styles.action} />
       </div>
     </article>
   );
@@ -121,7 +123,8 @@ function WeeklyEventRow({ event }: { event: Event }) {
         <h3 className={styles.title}>{event.title}</h3>
         <p className={styles.time}>{event.timeLabel}</p>
         {seasonRange ? <p className={styles.season}>Season: {seasonRange}</p> : null}
-        {event.description ? <p className={styles.description}>{event.description}</p> : null}
+        <EventDescription value={event.description} className={styles.description} />
+        <EventAction label={event.linkLabel} url={event.linkUrl} className={styles.action} />
       </div>
     </article>
   );
@@ -146,7 +149,8 @@ function MultiDayEventRow({ event }: { event: Event }) {
         <h3 className={styles.title}>{event.title}</h3>
         {dateRange ? <p className={styles.time}>{dateRange}</p> : null}
         <p className={styles.scheduleTime}>{event.timeLabel}</p>
-        {event.description ? <p className={styles.description}>{event.description}</p> : null}
+        <EventDescription value={event.description} className={styles.description} />
+        <EventAction label={event.linkLabel} url={event.linkUrl} className={styles.action} />
       </div>
     </article>
   );

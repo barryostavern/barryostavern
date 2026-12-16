@@ -11,6 +11,8 @@ export interface IEvent extends Document {
   startDate?: Date;
   endDate?: Date;
   timeLabel: string;
+  linkLabel: string;
+  linkUrl: string;
   createdBy: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -32,6 +34,8 @@ const EventSchema = new Schema<IEvent>(
     startDate: { type: Date },
     endDate: { type: Date },
     timeLabel: { type: String, default: 'TBD', maxlength: 60 },
+    linkLabel: { type: String, default: '', maxlength: 40 },
+    linkUrl: { type: String, default: '', maxlength: 300 },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
   },
   { timestamps: true }

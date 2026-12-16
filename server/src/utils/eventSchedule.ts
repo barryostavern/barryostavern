@@ -1,3 +1,5 @@
+import { normalizeEventLink } from './eventLink';
+
 export type EventScheduleType = 'weekly' | 'dated' | 'multi_day';
 
 export interface EventScheduleFields {
@@ -375,6 +377,12 @@ export function buildEventFieldsFromBody(body: Record<string, unknown>): EventWr
 
   if (typeof body.timeLabel === 'string') {
     set.timeLabel = body.timeLabel.trim() || 'TBD';
+  }
+
+  if (body.linkLabel !== undefined || body.linkUrl !== undefined) {
+    const link = normalizeEventLink(body.linkLabel, body.linkUrl);
+    set.linkLabel = link.linkLabel;
+    set.linkUrl = link.linkUrl;
   }
 
   if (body.scheduleType !== undefined) {
